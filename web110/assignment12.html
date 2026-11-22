@@ -1,0 +1,53 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assignment 12 - JavaScript</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1 id="myName"></h1>
+
+    <h2>Current Date and Time</h2>
+    <p id="currentDate"></p>
+
+    <h1>Assignment 12</h1>
+    <p>
+        In this week's assignment, we learned the introduction to JavaScript. After going through the Codecademy lessons to better understand the material, it was clear that this is very different from HTML or CSS; there are many more things you need to know when writing JavaScript. Learning JavaScript is important as a user experience student because it handles the front end of a website, making sure everything is interactive and dynamic. That is what sets apart a boring interface from an exciting one, and what keeps people coming back. I am still very new to programming and scripting, but after learning JavaScript, I remember reading that it makes other programming languages feel much more welcoming than diving in headfirst with no prior knowledge. I am looking forward to getting more familiar with JavaScript so I can use it as a UX Designer in the future. For now, I am glad I am learning the basics, since I will be taking an IT130 course at DePaul that involves JavaScript, so it’ll be nice to have a basic understanding rather than starting completely from scratch.
+    </p>
+<h2>Canvas - My Name</h2>
+<canvas id="nameCanvas" width="400" height="100"></canvas>
+
+<h2>Canvas - Shapes</h2>
+<canvas id="shapeCanvas" width="400" height="200"></canvas>
+
+
+    <script>
+        document.getElementById("myName").innerHTML =
+            "Alexandr Toma";
+
+        document.getElementById("currentDate").innerHTML =
+            new Date().toLocaleString();
+
+        
+        const nameCanvas = document.getElementById("nameCanvas");
+        const nameContext = nameCanvas.getContext("2d");
+
+        nameContext.font = "30px Arial";
+        nameContext.fillText("Alexandr Toma", 20, 50);
+
+        const shapeCanvas = document.getElementById("shapeCanvas");
+        const ctx = shapeCanvas.getContext("2d");
+
+        ctx.fillStyle = "blue";
+        ctx.fillRect(20, 20, 100, 100);
+
+        ctx.beginPath();
+        ctx.arc(220, 70, 50, 0, 2 * Math.PI);
+        ctx.fillStyle = "red";
+        ctx.fill();
+    </script>
+</body>
+</html>
