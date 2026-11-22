@@ -4,14 +4,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Assignment 12 - JavaScript</title>
+    <title>Assignment 12</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <h1 id="myName"></h1>
 
     <h2>Current Date and Time</h2>
-    <p id="currentDate"></p>
+    <p id="currentDate" style = "text-align: center;"></p>
 
     <h1>Assignment 12</h1>
     <p>
@@ -25,12 +25,9 @@
 
 
     <script>
-        document.getElementById("myName").innerHTML =
-            "Alexandr Toma";
+        document.getElementById("myName").innerHTML = "Alexandr Toma";
 
-        document.getElementById("currentDate").innerHTML =
-            new Date().toLocaleString();
-
+        document.getElementById("currentDate").innerHTML = new Date().toLocaleString();
         
         const nameCanvas = document.getElementById("nameCanvas");
         const nameContext = nameCanvas.getContext("2d");
