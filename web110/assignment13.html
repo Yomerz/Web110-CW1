@@ -1,0 +1,136 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Assignment 13</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <h1>Assignment 13</h1>
+
+    <h2>Single-Table SELECT Statements</h2>
+
+    <p class="SQLdescription">
+        The following SQL statements are used to retrieve, filter,
+        count, group, and sort data.</p>
+
+    <ul class="SQLsequence">
+        <li>SELECT * FROM Customers;</li>
+
+        <li>SELECT CustomerID, CustomerName FROM Customers;</li>
+
+        <li>SELECT CustomerName, Address, City, PostalCode
+            FROM Customers WHERE Country = 'UK';</li>
+
+        <li>SELECT ContactName, CustomerName FROM Customers
+            ORDER BY ContactName;</li>
+
+        <li>SELECT COUNT(*) FROM Customers;</li>
+
+        <li>SELECT Country, COUNT(*) FROM Customers
+            GROUP BY Country;</li>
+
+        <li>SELECT Country, COUNT(*) FROM Customers
+            GROUP BY Country
+            ORDER BY COUNT(*) DESC, Country ASC;</li>
+
+        <li>SELECT Country, COUNT(*) FROM Customers
+            GROUP BY Country
+            HAVING COUNT(*) > 10
+            ORDER BY COUNT(*) DESC, Country ASC;</li>
+    </ul>
+
+    <h2>Multiple-Table SELECT Statements</h2>
+
+    <p class="SQLdescription">
+        The following SQL statements use INNER JOIN to retrieve
+        information from multiple related tables.</p>
+
+    <ul class="SQLsequence">
+        <li>SELECT Customers.CustomerName, Orders.OrderID,
+            Orders.OrderDate FROM Customers
+            INNER JOIN Orders ON
+            Customers.CustomerID = Orders.CustomerID;</li>
+
+        <li>SELECT Customers.CustomerName,
+            Orders.OrderID AS [Order Number], Orders.OrderDate
+            FROM Customers INNER JOIN Orders ON
+            Customers.CustomerID = Orders.CustomerID;</li>
+
+        <li>SELECT Customers.CustomerName,
+            Orders.OrderID AS [Order Number], Orders.OrderDate
+            FROM Customers INNER JOIN Orders ON
+            Customers.CustomerID = Orders.CustomerID
+            ORDER BY Customers.CustomerName, Orders.OrderID;</li>
+
+        <li>SELECT Orders.OrderID AS [Order Number],
+            Orders.OrderDate, Products.ProductName,
+            OrderDetails.Quantity FROM Orders
+            INNER JOIN OrderDetails ON
+            Orders.OrderID = OrderDetails.OrderID
+            INNER JOIN Products ON
+            OrderDetails.ProductID = Products.ProductID;</li>
+
+        <li>SELECT Orders.OrderID AS [Order Number],
+            Orders.OrderDate, Products.ProductName,
+            OrderDetails.Quantity,
+            OrderDetails.Quantity * Products.Price AS [Extended Price]
+            FROM Orders INNER JOIN OrderDetails ON
+            Orders.OrderID = OrderDetails.OrderID
+            INNER JOIN Products ON
+            OrderDetails.ProductID = Products.ProductID;</li>
+
+        <li>SELECT Orders.OrderID AS [Order Number],
+            Orders.OrderDate, Products.ProductName,
+            OrderDetails.Quantity,
+            OrderDetails.Quantity * Products.Price AS [Extended Price]
+            FROM Orders INNER JOIN OrderDetails ON
+            Orders.OrderID = OrderDetails.OrderID
+            INNER JOIN Products ON
+            OrderDetails.ProductID = Products.ProductID
+            WHERE Orders.CustomerID = 2;</li>
+
+        <li>SELECT Orders.OrderID AS [Order Number],
+            Orders.OrderDate, Products.ProductName,
+            OrderDetails.Quantity,
+            OrderDetails.Quantity * Products.Price AS [Extended Price]
+            FROM Orders INNER JOIN OrderDetails ON
+            Orders.OrderID = OrderDetails.OrderID
+            INNER JOIN Products ON
+            OrderDetails.ProductID = Products.ProductID
+            INNER JOIN Customers ON
+            Orders.CustomerID = Customers.CustomerID
+            WHERE Customers.CustomerName = 'Around the Horn';</li>
+    </ul>
+
+    <h2>INSERT, UPDATE, and DELETE Statements</h2>
+
+    <p class="SQLdescription">
+        The following SQL statements are used to add, update,
+        and remove records from a database.</p>
+
+    <ul class="SQLsequence">
+        <li>INSERT INTO Shippers (ShipperID, ShipperName, Phone)
+            VALUES (4, 'On Time Delivery', '(503) 555 0123');</li>
+
+        <li>UPDATE Products SET Price = Price + 1;</li>
+
+        <li>UPDATE Products SET Price = Price - 1;</li>
+
+        <li>UPDATE Shippers SET ShipperName = 'On-Time Delivery'
+            WHERE ShipperID = 4;</li>
+
+        <li>DELETE FROM Shippers WHERE ShipperID = 4;</li>
+    </ul>
+
+    <h2>Summary</h2>
+
+    <p>In this week’s assignment, we learned about SQL and the many ways to query and manipulate data in databases. SQL is important to understand, as almost every website has databases, whether for website data or user data. Being able to query for specific information is important in web development and user experience design because it gives you a slight edge over others who haven't delved into the subject, thinking it should be handled only by backend engineers. Being able to search for your own information can reduce the time it takes to do a job and help you gain useful information. With databases as the backbone of everything, it is important to know how to work with them to be productive in the future job market.</p>
+
+     <p class="backtoindex">
+        <a href="index.html">Back to WEB110 Home</a> 
+
+</body>
+</html>

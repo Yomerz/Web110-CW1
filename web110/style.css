@@ -24,6 +24,33 @@ h1 {
     border: 2px dotted black;
 }
 
+.backtoindex {
+    text-align: center;
+}
+
+#currentDate {
+    text-align: center;
+}
+
+.SQLsequence {
+    width: 80%;
+    margin: 20px auto;
+    padding-left: 30px;
+    text-align: left;
+    box-sizing: border-box;
+}
+
+.SQLsequence li {
+    text-align: left !important;
+    margin-bottom: 10px;
+}
+
+.SQLdescription {
+    width: 80%;
+    margin: 20px auto;
+    padding: 0;
+    text-align: left;
+}
 p {
     color: #000000;
     width: 70%;
@@ -32,12 +59,4 @@ p {
     text-align: justify;
     font-size: 16px;
     line-height: 1.6;
-}
-
-.backtoindex {
-    text-align: center;
-}
-
-#currentDate {
-    text-align: center;
 }
