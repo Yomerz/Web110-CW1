@@ -10,6 +10,7 @@ const playerSpeed = 5;
 // Computer paddle variables
 let computerY = 150;
 const computerSpeed = 2;
+const computerX = canvas.width - 20 - paddleWidth;
 
 // Ball variables
 let ballX = 400;
@@ -105,20 +106,22 @@ function update() {
         ballY + ballRadius >= playerY &&
         ballY - ballRadius <= playerY + paddleHeight
     ) {
-        ballX = 20 + paddleWidth + ballRadius;
-        ballSpeedX = -ballSpeedX;
+        ballX = 20 + paddleWidth + ballRadius
+        ballSpeedX = -ballSpeedX * 1.05;
+        ballSpeedY = (ballY - (playerY + paddleHeight / 2)) * 0.1;
     }
 
     // Computer paddle collision
     if (
         ballSpeedX > 0 &&
-        ballX + ballRadius >= 765 &&
-        ballX - ballRadius <= 765 + paddleWidth &&
+        ballX + ballRadius >= computerX &&
+        ballX - ballRadius <= computerX + paddleWidth &&
         ballY + ballRadius >= computerY &&
         ballY - ballRadius <= computerY + paddleHeight
     ) {
-        ballX = 765 - ballRadius;
-        ballSpeedX = -ballSpeedX;
+        ballX = computerX - ballRadius;
+        ballSpeedX = -ballSpeedX * 1.05;
+        ballSpeedY = (ballY - (computerY + paddleHeight / 2)) * 0.1;
     }
 
 
@@ -149,7 +152,13 @@ function update() {
 function resetBall() {
     ballX = canvas.width / 2;
     ballY = canvas.height / 2;
-    ballSpeedX = -ballSpeedX;
+
+    if (ballSpeedX > 0) {
+        ballSpeedX = -4;
+    } else {
+        ballSpeedX = 4;
+    }
+    ballSpeedY = 3;
 }
 
 // Draw game elements
@@ -161,7 +170,7 @@ function draw() {
     ctx.fillRect(20, playerY, paddleWidth, paddleHeight);
 
     // Computer paddle
-    ctx.fillRect(765, computerY, paddleWidth, paddleHeight);
+    ctx.fillRect(computerX, computerY, paddleWidth, paddleHeight);
     // Ball
     ctx.beginPath();
     ctx.arc(ballX, ballY, ballRadius, 0, Math.PI * 2);
@@ -171,8 +180,8 @@ function draw() {
     ctx.strokeStyle = "#405440";
     ctx.setLineDash([10, 10]);
     ctx.beginPath();
-    ctx.moveTo(400, 0);
-    ctx.lineTo(400, 400);
+    ctx.moveTo(canvas.width / 2, 0);
+    ctx.lineTo(canvas.width / 2, canvas.height);
     ctx.stroke();
     // Draw the scoreboard
     ctx.fillStyle = "#b8f5ad";
@@ -213,7 +222,5 @@ function gameLoop() {
     }
 
     draw();
-    requestAnimationFrame(gameLoop);
 }
-
-gameLoop();
+setInterval(gameLoop, 1000 / 60);
