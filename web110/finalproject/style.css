@@ -1,0 +1,131 @@
+body {
+    background-color: #101113;
+    color: #e0e0e0;
+    font-family: "Courier New", Courier, monospace;
+    margin: 0;
+    text-align: center;
+}
+
+header {
+    padding: 20px;
+    color: #8a998a;
+    border-bottom: 1px solid #333333;
+}
+
+main {
+    max-width: 900px;
+    margin: 120px auto;
+    padding: 20px;
+}
+
+h1 {
+    color: #b8f5ad;
+    font-size: 60px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+}
+
+.subtitle {
+    color: #999999;
+    font-size: 16px;
+}
+
+nav {
+    margin-top: 50px;
+}
+
+nav a {
+    display: inline-block;
+    background-color: #19251b;
+    color: #b8f5ad;
+    border: 1px solid #b8f5ad;
+    padding: 20px 30px;
+    margin: 10px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    background-color: #b8f5ad;
+    color: #101113;
+}
+
+footer {
+    color: #777777;
+    font-size: 12px;
+    padding: 20px;
+}
+
+.back-link {
+    color: #b8f5ad;
+    text-decoration: none;
+}
+
+.back-link:hover {
+    text-decoration: underline;
+}
+
+.reflection {
+    max-width: 800px;
+    margin: 50px auto;
+    text-align: center;
+}
+
+.reflection h1 {
+    font-size: 40px;
+    margin-bottom: 40px;
+}
+
+.reflection-box {
+    background-color: #171b18;
+    border-left: 3px solid #b8f5ad;
+    padding: 20px 30px;
+    margin-bottom: 25px;
+    text-align: left;
+}
+
+.reflection-box h2 {
+    color: #b8f5ad;
+    font-size: 22px;
+}
+
+.reflection-box p {
+    color: #cccccc;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+.game {
+    margin: 40px auto;
+}
+
+.game h1 {
+    font-size: 48px;
+}
+
+canvas {
+    background-color: #090d0a;
+    border: 2px solid #b8f5ad;
+    max-width: 100%;
+}
+
+.game p {
+    color: #999999;
+    font-size: 14px;
+}
+
+.game button {
+    background-color: #19251b;
+    color: #b8f5ad;
+    border: 1px solid #b8f5ad;
+    font-family: "Courier New", monospace;
+    font-size: 16px;
+    padding: 12px 30px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.game button:hover {
+    background-color: #b8f5ad;
+    color: #101113;
+}
